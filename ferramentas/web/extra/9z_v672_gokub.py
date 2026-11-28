@@ -105,10 +105,11 @@ function gbBlue(){if(GBAU)return GBAU;const I=GJAU.img;if(!I||!I.complete||!I.na
 function gbAura(f,k){const t=G.frame,ch=f.state==='charge',P=gbBlue(),A=GJAU;
   if(!f.form){if(ch&&P){const i=Math.floor(t/3)%A.n,h=300,w=h*A.w/A.h*.8;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.32;ctx.translate(f.x,f.y-h*.47);ctx.scale((t>>4)%2?f.facing:-f.facing,1);ctx.filter='saturate(0) brightness(1.6)';ctx.drawImage(P,0,i*A.h,A.w,A.h,-w/2,-h/2,w,h);ctx.restore()}
     if(ch&&G.hitstop<=0&&t%2===0)addP({x:f.x+rand(-50,50),y:f.y-rand(20,240),vx:0,vy:-rand(1,2.4),life:20,max:20,c:'#ffffff',type:'glow',sz:rand(2,4),g:0});return}
-  if(P){const i=Math.floor(t/3)%A.n,h=(ch?410:370)*(1+.04*Math.sin(t*.5)),w=h*A.w/A.h*.95;ctx.save();ctx.translate(f.x,f.y-h*.46);ctx.scale((t>>4)%2?f.facing:-f.facing,1);ctx.globalCompositeOperation='lighter';
-    ctx.globalAlpha=ch?.72:.5;ctx.drawImage(P,0,i*A.h,A.w,A.h,-w/2,-h/2,w,h);
-    const j=(i+2)%A.n,h2=h*.76,w2=h2*A.w/A.h*.8;ctx.globalAlpha=ch?.55:.34;ctx.drawImage(P,0,j*A.h,A.w,A.h,-w2/2+Math.sin(t*.2)*8,-h2/2+h*.12,w2,h2);ctx.restore()}
+  /* v673: aura do VEGETA (pedido do dono), mais forte: chama azul em camadas + redemoinho + brilho maior + 2ª chama branca + raios */
+  vgAura(f,f.x,f.y,1,t);
+  {const KW=auraTex('kic','#bfe8ff'),AX=AUX.kic;if(KW&&AX){const h=560*(ch?1.12:1)*(1+.04*Math.sin(t*.4)),w=h*AX.w/AX.h;ctx.save();ctx.globalCompositeOperation='screen';blitF(KW,AX.n,((t+9)/3|0),f.x,f.y-h*.43,w*1.05,h,(t>>4)%2?1:-1,ch?.5:.34);ctx.restore()}}
   if(G.hitstop<=0&&t%(ch?1:2)===0)addP({x:f.x+rand(-70,70),y:f.y-rand(10,290),vx:rand(-.5,.5),vy:-rand(1.6,3.6),life:rand(16,28),max:28,c:pick(GBC),type:'glow',sz:rand(2.5,6),g:0});
+  if(G.hitstop<=0&&t%5===0)spark(f.x+rand(-70,70),f.y-rand(40,280),Math.random()<.5?'#bfe6ff':'#ffffff',2,4,'bolt');
   zArcs(f,f.x,f.y,ZPAL.blue,ch?8:5,ch?.95:.65)}
 /* ---------- tick: carrega os vídeos, rastro azul correndo, botões azuis ---------- */
 function gbTick(){if(!GBLP&&G.p.some(isGkb))gbLoad();

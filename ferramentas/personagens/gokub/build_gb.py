@@ -7,7 +7,7 @@ from PIL import Image,ImageFilter
 AI=len(sys.argv)>1 and sys.argv[1]=='ai';T0=time.time()
 OUT='/home/claude/fui-do-templo-a-pk-2/www/a';TGT=290.0;RES=2.6
 U=json.load(open('../U.json'))
-NF={'n01':1,'n02':5,'n03':5,'n04':5,'n05':6,'n06':6,'n07':5,'n08':5,'n09':5,'n10':5,'n11':5,'n12':6,'n13':6,'n14':16,
+NF={'n15':5,'b15':5,'n01':1,'n02':5,'n03':5,'n04':5,'n05':6,'n06':6,'n07':5,'n08':5,'n09':5,'n10':5,'n11':5,'n12':6,'n13':6,'n14':16,
     'b01':1,'b02':5,'b03':5,'b04':5,'b05':6,'b06':6,'b07':5,'b08':12,'b09':5,'b10':5,'b11':5,'b12':5,'b13':5,'b14':16}
 ROWS={t:(2 if t in ('n14','b14','b08') else 1) for t in NF}
 SRCT={'h08':'b08','h03':'b03'}
@@ -15,7 +15,7 @@ def G(t,ix):return [(t,i) for i in ix]
 def anims(p):
     n=p=='n';T=lambda a,b:a if n else b
     S03,S05=('h03' if n else 'b03'),('h08' if n else 'b08')
-    return {'relax':G(T('n01','b01'),[0]*6),'gin':G(T('n03','b05'),[0]*5),'idle':G(T('id','idb'),range(6)),
+    return {'relax':G(T('n15','b15'),[0,1,2,3,4,3]),'gin':G(T('n15','b15'),[0,1,2,3,4]),'idle':G(T('n15','b15'),range(5)),
      'walk':G(T('n02','b02'),[0,1,2,3,4,0,1,2]),'run':G(T('n10','b04'),[0,1,2,3,4,0,1,2]),
      'dashf':G(T('n13','b13'),[1,2,3,4,5,5,5,5] if n else [1,2,3,4,4,4,4,4]),'dash2':G(T('n07','b13'),[1,2,3,4,4,4,4,4]),
      'dashb':G(S03,[0,1,1,3,3,3,3,3]),'dodge':G(S03,[0,1,1,3,3,3,3,3]),

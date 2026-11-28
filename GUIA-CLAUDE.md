@@ -3220,3 +3220,8 @@ O dono mandou uma especificação ("SISTEMA PROFISSIONAL DE COMBATE 2D": animaç
 - Patch `extra/9z_v672_gokub.py`: lógica do YUTA (isYt vale para gb; sem Rika, sem contra-ataque). Ki = KAMEHAMEHA (`gbQuick`/`gbKiStep`, raio desenhado em `gbBeamDraw`, 22 Ki normal / 18 Blue). Combo = SUPER COMBO 16 quadros. Transformação = vídeo (`gbTransStart`/`gbUpdT`, 4 ticks/quadro). Ultimate (Blue + 100 Ki) = vídeo + inimigo voa longe e EXPLODE (`gbBoom`, 70 + 6×30 + 360 base). Bônus da forma: dano ×1,75 extra e recebe ×0,65 (maior do jogo). Efeitos do Yuta recoloridos de azul (`gbImpact`/`gbBurst`). Botões `HUDA.gokub` + `#controls.gbf`.
 - rk.js `gbRelChk`: `GBREL=false` → só o ADM vê/tem (entra no `rk_own` dele); dos outros é tirado. Não está na roleta (fora de RK_MIT/LEG/EPI). No passe novo: `GBREL=true` e dar o personagem pelo passe.
 - Teste: `ferramentas/testes/tgokub_v672.js`.
+
+## v673 — Goku Blue: parado novo, sem símbolo 悟 repetido, aura do Vegeta
+- Folhas novas do dono `poses/n15.png` e `b15.png` (em pé, modo batalha, 5 quadros) = `idle`, `relax` e `gin` das duas formas.
+- O dono não quer DOIS símbolos 悟 na roupa: `emblema.py` (rodar depois do `seg_gb.py`, em work/) cobre com o laranja da roupa os símbolos listados em `emblema_lista.json` (lista conferida à mão; a busca automática `find()` só serve para ajudar a achar). Original guardado em `cut/<x>.png.orig.png`. Depois apagar do cache do build os quadros mexidos.
+- Aura do Blue = `vgAura` (Vegeta) maior + 2ª chama branca + raios.

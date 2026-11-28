@@ -5,8 +5,8 @@ from PIL import Image
 from scipy import ndimage as nd
 from skimage.segmentation import watershed
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'poses')
-GRID={'n01':(1,1),'n02':(1,5),'n03':(1,5),'n04':(1,5),'n05':(1,6),'n06':(1,6),'n07':(1,5),'n08':(1,5),'n09':(1,5),'n10':(1,5),'n11':(1,5),'n12':(1,6),'n13':(1,6),'n14':(2,8),
-      'b01':(1,1),'b02':(1,5),'b03':(1,5),'b04':(1,5),'b05':(1,6),'b06':(1,6),'b07':(1,5),'b08':(2,6),'b09':(1,5),'b10':(1,5),'b11':(1,5),'b12':(1,5),'b13':(1,5),'b14':(2,8)}
+GRID={'n01':(1,1),'n02':(1,5),'n03':(1,5),'n04':(1,5),'n05':(1,6),'n06':(1,6),'n07':(1,5),'n08':(1,5),'n09':(1,5),'n10':(1,5),'n11':(1,5),'n12':(1,6),'n13':(1,6),'n14':(2,8),'n15':(1,5),
+      'b01':(1,1),'b02':(1,5),'b03':(1,5),'b04':(1,5),'b05':(1,6),'b06':(1,6),'b07':(1,5),'b08':(2,6),'b09':(1,5),'b10':(1,5),'b11':(1,5),'b12':(1,5),'b13':(1,5),'b14':(2,8),'b15':(1,5)}
 FX={'b05','b06','b07','b09'}   # folhas com brilho azul (vira semi-transparente; o cabelo azul fica opaco)
 os.makedirs('cut',exist_ok=True)
 def border_lab(bgish):
@@ -30,6 +30,8 @@ def unlabel(tag,rgb):
     return rgb
 def alpha(tag):
     im=Image.open(os.path.join(SRC,tag+'.png'));a=np.asarray(im.convert('RGBA')).astype(float)
+    if (a[...,3]<10).mean()>.2:  # v673: folha já com fundo transparente
+        a[...,:3]=np.where(a[...,3:]<10,255,a[...,:3]);return a
     a[...,:3]=unlabel(tag,a[...,:3].copy())
     rgb=a[...,:3];mn=rgb.min(2);mx=rgb.max(2);sat=mx-mn;lum=rgb.mean(2)
     bgish=(mn>=226)&(sat<=16)
