@@ -3214,3 +3214,9 @@ O dono mandou uma especificação ("SISTEMA PROFISSIONAL DE COMBATE 2D": animaç
 ## v671 — PVP "Nenhuma sombra encontrada" (28/11)
 - Causa: pvFind pedia 40 docs do rank ordenados pelo ID (pvs_<conta>_<hora> DESC); Honrado (conta oei6jy, 66 docs) enchia as vagas → ele não achava ninguém e os outros só achavam ele.
 - Agora pvFind usa pvQL(..., 'pvs', 'DESCENDING', 'pva') = 1 doc por conta (worker latestBy). Fallback pvQ. Teste: ferramentas/testes/tpvp_busca_v671.js.
+
+## v672 — GOKU BLUE (id gokub, sid gb normal / gbf Super Saiyajin Blue) — só o ADM tem (prêmio do PASSE NOVO)
+- Pasta `ferramentas/personagens/gokub/`: `poses/` (n01–n14 normal, b01–b14 Blue; n14/b14 = super combo, números apagados no recorte), `seg_gb.py` (recorte), `U.json` (altura em pé de cada folha), `build_gb.py ai` (Real-ESRGAN → build/gb_ai.json; tomar golpe/cair e pulo só vieram no Blue → no normal o cabelo é pintado de preto, tags h08/h03), `imgs_gb.py` (retrato/corpo inteiro do b01), `hud_gb.py` (botões das artes `botoes/`), `videos/` (transformação e ultimate, 1080p sem som → `build_videos.py` → build/videos.json), `carta.png` → `CRT.chr.gokub`.
+- Patch `extra/9z_v672_gokub.py`: lógica do YUTA (isYt vale para gb; sem Rika, sem contra-ataque). Ki = KAMEHAMEHA (`gbQuick`/`gbKiStep`, raio desenhado em `gbBeamDraw`, 22 Ki normal / 18 Blue). Combo = SUPER COMBO 16 quadros. Transformação = vídeo (`gbTransStart`/`gbUpdT`, 4 ticks/quadro). Ultimate (Blue + 100 Ki) = vídeo + inimigo voa longe e EXPLODE (`gbBoom`, 70 + 6×30 + 360 base). Bônus da forma: dano ×1,75 extra e recebe ×0,65 (maior do jogo). Efeitos do Yuta recoloridos de azul (`gbImpact`/`gbBurst`). Botões `HUDA.gokub` + `#controls.gbf`.
+- rk.js `gbRelChk`: `GBREL=false` → só o ADM vê/tem (entra no `rk_own` dele); dos outros é tirado. Não está na roleta (fora de RK_MIT/LEG/EPI). No passe novo: `GBREL=true` e dar o personagem pelo passe.
+- Teste: `ferramentas/testes/tgokub_v672.js`.

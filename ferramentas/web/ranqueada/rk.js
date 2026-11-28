@@ -36,7 +36,7 @@ const RKAI=[{react:24,agg:.42,blk:.18,combo:.35,idle:24},{react:18,agg:.52,blk:.
 RKR.forEach((R,i)=>{TWTIT['rk'+i]={n:R.n,i:'',c:R.c,d:'Chegar ao rank '+R.n+' no Modo Ranqueado',rk:i}});
 const rkG=(k,d)=>twLS.g('rk_'+k,d),rkS=(k,v)=>{twLS.s('rk_'+k,v);if(k==='rp')pfMaxUp(v)};
 const RK_MIT=['naruto','madara','garou'],RK_LEG=['goku','aokiji','zoro','broly','vegeta','gogeta','gojo','luffy','rengoku'],RK_EPI=['aylla','zedry','zaykon','qingqing'];
-const rkRar=id=>id==='alucard'||id==='sung'||id==='yuta'||id==='shaka'||RK_MIT.includes(id)?'mit':RK_LEG.includes(id)?'lend':'epica';
+const rkRar=id=>id==='gokub'||id==='alucard'||id==='sung'||id==='yuta'||id==='shaka'||RK_MIT.includes(id)?'mit':RK_LEG.includes(id)?'lend':'epica';
 /* vídeo da ULTIMATE de cada personagem MÍTICO (aparece quando ganha no gacha) */
 const RKUV={naruto:()=>NRU,madara:()=>MDU,garou:()=>GRU,yuta:()=>YTU};
 function rkInit(){if(!rkG('ini',0)){rkS('ini',1);rkS('gem',100);rkS('tic',1);rkS('red',0);rkS('own',['goku']);rkS('sel','goku');rkS('rp',0);rkS('st',{})}
@@ -8739,3 +8739,15 @@ pvFind=async function(){const o=pvG(),me=pvAcc(),seen=new Set(),pool=[];const ad
   const S=pvScore(o);pool.sort((a,b)=>Math.abs(pvScore({t:a.t,d:a.dv,s:a.st})-S)-Math.abs(pvScore({t:b.t,d:b.dv,s:b.st})-S));
   const top=pool.slice(0,Math.min(5,pool.length)).filter(x=>x.acc!==PV.last);const L=top.length?top:pool;return L[(Math.random()*L.length)|0]}}
 try{Object.assign(window.__vw,{pvFind:()=>pvFind()})}catch(e){}
+
+/* ================= v672: GOKU BLUE (id gokub, patch extra/9z_v672_gokub.py) — AINDA NÃO LIBERADO: vai ser prêmio do PASSE NOVO.
+   Regra do dono: ninguém tem e ninguém vê até o passe novo; o ADM tem na conta normal (não no modo teste) para testar.
+   Não entra na roleta (não está em RK_MIT/RK_LEG/RK_EPI). GBREL=true quando o passe novo sair. ================= */
+const GBREL=false;
+CRT.chr.gokub='a/4ac9204e3f7bbc.webp';
+function gbRelChk(){try{const adm=pfIsAdm(),on=GBREL||adm,t=document.querySelector('#roster .tile[data-c="gokub"]');if(t)t.hidden=!on;
+    const i=ALLC.indexOf('gokub');if(on&&i<0)ALLC.push('gokub');if(!on&&i>=0)ALLC.splice(i,1);
+    const own=rkG('own',['goku']);if(adm&&!own.includes('gokub')){own.push('gokub');rkS('own',own)}
+    if(!on&&own.includes('gokub')){rkS('own',own.filter(x=>x!=='gokub'));if(rkG('sel','goku')==='gokub')rkS('sel','goku')}}catch(e){}}
+setTimeout(gbRelChk,900);setInterval(gbRelChk,20000);
+try{const A=ALB.find(x=>x.k==='db');if(A&&!A.L.includes('gokub')&&GBREL)A.L.push('gokub')}catch(e){}
